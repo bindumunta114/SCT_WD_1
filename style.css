@@ -1,0 +1,354 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f5f5f5;
+    overflow-x:hidden;
+}
+
+/* ==========================
+   NAVBAR
+========================== */
+
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    padding:25px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+
+    background:transparent;
+    transition:all 0.4s ease;
+}
+
+/* Applied by JS while scrolling */
+
+.navbar.scrolled{
+    background:#111827;
+    padding:15px 8%;
+    box-shadow:0 4px 20px rgba(0,0,0,0.3);
+}
+
+.logo{
+    font-size:30px;
+    font-weight:700;
+    color:white;
+    cursor:pointer;
+}
+
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:30px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    font-size:17px;
+    font-weight:500;
+    position:relative;
+    transition:0.3s;
+}
+
+/* Hover color */
+
+.nav-links a:hover{
+    color:#00ffae;
+}
+
+/* Animated underline */
+
+.nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-5px;
+
+    width:0;
+    height:2px;
+
+    background:#00ffae;
+    transition:0.3s;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+/* ==========================
+   HERO SECTION
+========================== */
+
+.hero{
+    min-height:100vh;
+
+    background:
+    linear-gradient(
+        135deg,
+        #0f172a,
+        #1e293b,
+        #312e81
+    );
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    color:white;
+
+    padding:20px;
+}
+
+.hero h1{
+    font-size:5rem;
+    margin-bottom:20px;
+}
+
+.hero h3{
+    color:#facc15;
+    margin-bottom:30px;
+    font-size:1.5rem;
+}
+
+.search-box{
+    width:700px;
+    max-width:90%;
+    display:flex;
+    margin-bottom:30px;
+}
+
+.search-box input{
+    flex:1;
+    padding:18px;
+
+    border:none;
+    outline:none;
+
+    border-radius:50px 0 0 50px;
+
+    font-size:16px;
+}
+
+.search-box button{
+    padding:18px 35px;
+
+    border:none;
+
+    background:#10b981;
+    color:white;
+
+    cursor:pointer;
+
+    border-radius:0 50px 50px 0;
+
+    transition:0.3s;
+}
+
+.search-box button:hover{
+    background:#059669;
+}
+
+.hero-btn{
+    text-decoration:none;
+
+    background:white;
+    color:black;
+
+    padding:14px 30px;
+
+    border-radius:30px;
+
+    font-weight:600;
+
+    transition:0.3s;
+}
+
+.hero-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(255,255,255,0.2);
+}
+
+/* ==========================
+   SECTIONS
+========================== */
+
+.section{
+    padding:100px 10%;
+    text-align:center;
+}
+
+.section h2{
+    font-size:42px;
+    margin-bottom:50px;
+    color:#111827;
+}
+
+/* ==========================
+   CARDS
+========================== */
+
+.card-container{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:320px;
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:15px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+
+    transition:all 0.4s ease;
+}
+
+.card:hover{
+    transform:
+        translateY(-15px)
+        scale(1.03);
+
+    box-shadow:
+        0 20px 35px rgba(0,0,0,0.15);
+}
+
+.card h3{
+    margin-bottom:15px;
+    color:#111827;
+}
+
+.card p{
+    color:#555;
+}
+
+/* ==========================
+   CONTACT
+========================== */
+
+.contact-form{
+    max-width:650px;
+    margin:auto;
+}
+
+.contact-form input,
+.contact-form textarea{
+
+    width:100%;
+
+    padding:15px;
+
+    margin-bottom:15px;
+
+    border:1px solid #ddd;
+
+    border-radius:10px;
+}
+
+.contact-form button{
+
+    background:#10b981;
+
+    color:white;
+
+    border:none;
+
+    padding:15px 30px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.contact-form button:hover{
+    background:#059669;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+footer{
+    background:#111827;
+    color:white;
+
+    text-align:center;
+
+    padding:30px;
+}
+
+/* ==========================
+   SCROLL REVEAL EFFECT
+========================== */
+
+.card,
+.section h2{
+    animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:3rem;
+    }
+
+    .hero h3{
+        font-size:1rem;
+    }
+
+    .navbar{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .nav-links{
+        gap:15px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .card{
+        width:100%;
+    }
+}
